@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar — AdotaJá</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--cinza); }
+    .login-wrapper { width: 100%; max-width: 420px; padding: 1.5rem; }
+    .login-logo { text-align: center; font-size: 2rem; font-weight: 900; color: var(--laranja); margin-bottom: 0.25rem; }
+    .login-logo span { color: var(--texto); }
+    .login-subtitulo { text-align: center; color: var(--texto-suave); font-size: 0.95rem; margin-bottom: 2rem; }
+    .login-tabs { display: flex; border-bottom: 2px solid var(--cinza-medio); margin-bottom: 1.75rem; }
+    .login-tab { flex: 1; text-align: center; padding: 0.75rem; cursor: pointer; font-weight: 600; color: var(--texto-suave); border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-size: 0.95rem; }
+    .login-tab.ativo { color: var(--laranja); border-bottom-color: var(--laranja); }
+    .login-card { background: var(--branco); border-radius: var(--radius); box-shadow: var(--sombra); padding: 2rem; }
+    #form-registro { display: none; }
+    .form-rodape { text-align: center; margin-top: 1.25rem; font-size: 0.875rem; color: var(--texto-suave); }
+    .form-rodape a { color: var(--laranja); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-logo">Adota<span>Já</span></div>
+    <p class="login-subtitulo">Plataforma de adoção de animais — Itajaí, SC</p>
+
+    <div class="login-card">
+      <div class="login-tabs">
+        <button class="login-tab ativo" id="tab-login-btn" onclick="mostrarTab('login')">Entrar</button>
+        <button class="login-tab" id="tab-registro-btn" onclick="mostrarTab('registro')">Criar conta</button>
+      </div>
+
+      <div id="alerta-login"></div>
+
+      <!-- Formulário Login -->
+     <form id="form-login" autocomplete="on">
+        <div class="form-grupo">
+          <label>E-mail <span class="form-obrigatorio">*</span></label>
+          <input type="email" id="login-email" name="email" autocomplete="username" required placeholder="Digite seu email" />
+        </div>
+        <div class="form-grupo">
+          <label>Senha <span class="form-obrigatorio">*</span></label>
+          <div class="campo-senha">
+  <input
+      type="password"
+      id="login-senha"
+      name="password"
+      required
+      placeholder="Digite sua senha"
+      autocomplete="current-password"
+  />
+
+  <button
+      type="button"
+      class="btn-mostrar-senha"
+      onclick="alternarSenha('login-senha', this)">
+      Mostrar
+  </button>
+</div>
+        </div>
+        
+        <button type="submit" class="btn btn-laranja btn-bloco" style="margin-top:0.5rem">Entrar</button>
+        <p class="form-rodape">Não tem conta? <a onclick="mostrarTab('registro')">Criar conta gratuita</a></p>
+      </form>
+
+      <!-- Formulário Registro -->
+      <form id="form-registro">
+        <div class="form-grupo">
+          <label>Nome completo <span class="form-obrigatorio">*</span></label>
+          <input type="text" id="reg-nome" required placeholder="Seu nome" autocomplete="name" />
+        </div>
+        <div class="form-grupo">
+          <label>E-mail <span class="form-obrigatorio">*</span></label>
+          <input type="email" id="reg-email" name="email" required placeholder="Digite seu email" autocomplete="username" />
+        </div>
+        <div class="form-grupo">
+          <label>Senha <span class="form-obrigatorio">*</span></label>
+         <div class="campo-senha">
+  <input
+      type="password"
+      id="reg-senha"
+      name="new-password"
+      required
+      placeholder="Mínimo 8 caracteres"
+      autocomplete="new-password"
+  />
+
+  <button
+      type="button"
+      class="btn-mostrar-senha"
+      onclick="alternarSenha('reg-senha', this)">
+      Mostrar
+  </button>
+</div>
+        </div>
+        <div class="form-grupo">
+          <label>Confirmar senha <span class="form-obrigatorio">*</span></label>
+          <div class="campo-senha">
+  <input
+      type="password"
+      id="reg-confirmar-senha"
+      name="confirm-password"
+      required
+      placeholder="Digite novamente sua senha"
+      autocomplete="new-password"
+  />
+
+  <button
+      type="button"
+      class="btn-mostrar-senha"
+      onclick="alternarSenha('reg-confirmar-senha', this)">
+      Mostrar
+  </button>
+</div>
+        </div>
+        <button type="submit" class="btn btn-laranja btn-bloco" style="margin-top:0.5rem">Criar conta</button>
+        <p class="form-rodape">Já tem conta? <a onclick="mostrarTab('login')">Entrar</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function mostrarTab(tab) {
+      document.getElementById("form-login").style.display = tab === "login" ? "block" : "none";
+      document.getElementById("form-registro").style.display = tab === "registro" ? "block" : "none";
+      document.getElementById("tab-login-btn").classList.toggle("ativo", tab === "login");
+      document.getElementById("tab-registro-btn").classList.toggle("ativo", tab === "registro");
+
+      // Limpa todos os campos ao trocar de aba
+      document.getElementById("form-login").reset();
+      document.getElementById("form-registro").reset();
+
+      document.getElementById("alerta-login").innerHTML = "";
+    }
+
+    function mostrarAlertaLogin(msg, tipo) {
+      document.getElementById("alerta-login").innerHTML =
+        `<div class="alerta alerta-${tipo}" style="margin-bottom:1rem">${msg}</div>`;
+    }
+
+    const campoNome = document.getElementById("reg-nome");
+    const campoEmail = document.getElementById("reg-email");
+    const campoSenha = document.getElementById("reg-senha");
+    const campoConfirmar = document.getElementById("reg-confirmar-senha");
+    campoNome.addEventListener("input", () => {
+
+    if (campoNome.value.trim().length < 3) {
+
+        campoNome.setCustomValidity("O nome deve possuir pelo menos 3 caracteres.");
+
+    } else {
+
+        campoNome.setCustomValidity("");
+
+    }
+
+});
+    campoEmail.addEventListener("input", () => {
+
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!regex.test(campoEmail.value)) {
+
+        campoEmail.setCustomValidity("Digite um e-mail válido.");
+
+    } else {
+
+        campoEmail.setCustomValidity("");
+
+    }
+
+});
+    campoSenha.addEventListener("input", () => {
+
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    if (!regex.test(campoSenha.value)) {
+
+        campoSenha.setCustomValidity(
+            "A senha deve possuir no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um número."
+        );
+
+    } else {
+
+        campoSenha.setCustomValidity("");
+
+    }
+
+});
+    campoConfirmar.addEventListener("input", () => {
+
+    if (campoConfirmar.value !== campoSenha.value) {
+
+        campoConfirmar.setCustomValidity("As senhas não coincidem.");
+
+    } else {
+
+        campoConfirmar.setCustomValidity("");
+
+    }
+
+});
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector("button[type=submit]");
+      btn.disabled = true;
+      btn.textContent = "Entrando...";
+      try {
+        const resp = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            email: document.getElementById("login-email").value,
+            senha: document.getElementById("login-senha").value,
+          }),
+        });
+        const dados = await resp.json();
+        if (!resp.ok) throw new Error(dados.erro);
+        window.location.href = "/index.html";
+      } catch (err) {
+        mostrarAlertaLogin(err.message, "erro");
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+      }
+    });
+
+    document.getElementById("form-registro").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector("button[type=submit]");
+      btn.disabled = true;
+      btn.textContent = "Criando conta...";
+      try {
+        const nome = document.getElementById("reg-nome").value.trim();
+const email = document.getElementById("reg-email").value.trim();
+const senha = document.getElementById("reg-senha").value;
+const confirmarSenha = document.getElementById("reg-confirmar-senha").value;
+
+// Nome
+if (nome.length < 3) {
+    throw new Error("O nome deve possuir pelo menos 3 caracteres.");
+}
+
+// Apenas letras
+if (!/^[A-Za-zÀ-ÿ\s]+$/.test(nome)) {
+    throw new Error("O nome deve conter apenas letras.");
+}
+
+// Email
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailRegex.test(email)) {
+    throw new Error("Digite um e-mail válido.");
+}
+
+// Senha forte
+const senhaRegex =
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+if (!senhaRegex.test(senha)) {
+    throw new Error(
+        "A senha deve possuir no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um número."
+    );
+}
+
+// Confirmar senha
+
+if (senha !== confirmarSenha) {
+    throw new Error("As senhas não coincidem.");
+}
+
+        const resp = await fetch("/api/auth/registro", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            nome,
+            email,
+            senha,
+          }),
+        });
+        const dados = await resp.json();
+        if (!resp.ok) throw new Error(dados.erro);
+        window.location.href = "/index.html";
+      } catch (err) {
+        mostrarAlertaLogin(err.message, "erro");
+        btn.disabled = false;
+        btn.textContent = "Criar conta";
+      }
+    });
+
+    // Se já está logado, redireciona
+    fetch("/api/auth/me", { credentials: "include" }).then((r) => {
+      if (r.ok) window.location.href = "/index.html";
+    });
+
+    function alternarSenha(idCampo, botao) {
+
+    const campo = document.getElementById(idCampo);
+
+    if (campo.type === "password") {
+        campo.type = "text";
+        botao.textContent = "Ocultar";
+    } else {
+        campo.type = "password";
+        botao.textContent = "Mostrar";
+    }
+
+}
+  </script>
+</body>
+</html>

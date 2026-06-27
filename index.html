@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdotaJá — Adoção de Animais</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tutorial.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Adota<span>Já</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="ativo">Início</a></li>
+        <li><a href="animais.html">Animais</a></li>
+        <li><a href="denunciar.html">Denunciar</a></li>
+        <li><a href="denuncias.html">Denúncias</a></li>
+        <li><a href="maustratos.html">Maus Tratos</a></li>
+        <li><a href="adocoes.html">Adoções</a></li>
+      </ul>
+      <div class="nav-usuario-area">
+  <span id="nav-usuario"></span>
+</div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Todo animal merece um lar</h1>
+    <p>Reporte animais abandonados, encontre um companheiro para adotar e faça a diferença na vida de um bichinho.</p>
+    <div class="hero-botoes">
+      <a href="animais.html" class="btn btn-primario">Ver animais para adotar</a>
+      <a href="denunciar.html" class="btn btn-secundario">Reportar abandono</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="stats-grid" class="stats-grid">
+      <div class="stat-card"><span class="stat-numero">...</span><div class="stat-label">Total de animais</div></div>
+      <div class="stat-card"><span class="stat-numero">...</span><div class="stat-label">Disponíveis</div></div>
+      <div class="stat-card"><span class="stat-numero">...</span><div class="stat-label">Adotados</div></div>
+      <div class="stat-card"><span class="stat-numero">...</span><div class="stat-label">Denúncias</div></div>
+    </div>
+
+    <h2 class="secao-titulo">Animais aguardando adoção</h2>
+    <div id="animais-recentes" class="carregando">Carregando...</div>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="animais.html" class="btn btn-laranja">Ver todos os animais</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Feito com carinho por <strong>AdotaJá</strong> — Itajaí, SC</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/tutorial.js"></script>
+</body>
+</html>

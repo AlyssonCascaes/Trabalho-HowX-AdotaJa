@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adoções — AdotaJá</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tutorial.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Adota<span>Já</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="animais.html">Animais</a></li>
+        <li><a href="denunciar.html">Denunciar</a></li>
+        <li><a href="denuncias.html">Denúncias</a></li>
+        <li><a href="maustratos.html">Maus Tratos</a></li>
+        <li><a href="adocoes.html" class="ativo">Adoções</a></li>
+      </ul>
+      <div class="nav-usuario-area">
+  <span id="nav-usuario"></span>
+</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="secao-titulo">Pedidos de adoção</h1>
+
+    <div id="alerta-area"></div>
+
+    <div class="tabela-card">
+      <div id="lista-adocoes" class="carregando" style="padding:2rem;">Carregando...</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Feito com carinho por <strong>AdotaJá</strong> — Itajaí, SC</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/adocoes.js"></script>
+  <script src="js/tutorial.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animais — AdotaJá</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tutorial.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Adota<span>Já</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="animais.html" class="ativo">Animais</a></li>
+        <li><a href="denunciar.html">Denunciar</a></li>
+        <li><a href="denuncias.html">Denúncias</a></li>
+        <li><a href="maustratos.html">Maus Tratos</a></li>
+        <li><a href="adocoes.html">Adoções</a></li>
+      </ul>
+      <div class="nav-usuario-area">
+  <span id="nav-usuario"></span>
+</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+      <h1 class="secao-titulo" style="margin:0">Animais para adoção</h1>
+      <a href="denunciar.html" class="btn btn-laranja">+ Registrar animal</a>
+    </div>
+
+    <div class="filtros">
+      <div class="filtro-grupo">
+        <label>Espécie</label>
+        <select id="filtro-especie">
+          <option value="">Todas</option>
+          <option value="cachorro">Cachorro</option>
+          <option value="gato">Gato</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="filtro-grupo">
+        <label>Porte</label>
+        <select id="filtro-porte">
+          <option value="">Todos</option>
+          <option value="pequeno">Pequeno</option>
+          <option value="medio">Médio</option>
+          <option value="grande">Grande</option>
+        </select>
+      </div>
+      <div class="filtro-grupo">
+        <label>Cidade</label>
+        <input type="text" id="filtro-cidade" placeholder="Ex: Itajaí" />
+      </div>
+      <div class="filtro-grupo">
+        <label>Status</label>
+        <select id="filtro-status">
+          <option value="">Todos</option>
+          <option value="disponivel">Disponível</option>
+          <option value="adotado">Adotado</option>
+        </select>
+      </div>
+      <div class="filtro-grupo">
+        <label>&nbsp;</label>
+        <button class="btn btn-laranja" onclick="aplicarFiltros()">Filtrar</button>
+      </div>
+    </div>
+
+    <div id="lista-animais" class="carregando">Carregando...</div>
+  </div>
+
+  <footer>
+    <p>Feito com carinho por <strong>AdotaJá</strong> — Itajaí, SC</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/animais.js"></script>
+  <script src="js/tutorial.js"></script>
+</body>
+</html>

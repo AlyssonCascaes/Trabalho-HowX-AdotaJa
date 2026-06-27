@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Denunciar — AdotaJá</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tutorial.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Adota<span>Já</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="animais.html">Animais</a></li>
+        <li><a href="denunciar.html" class="ativo">Denunciar</a></li>
+        <li><a href="denuncias.html">Denúncias</a></li>
+        <li><a href="maustratos.html">Maus Tratos</a></li>
+        <li><a href="adocoes.html">Adoções</a></li>
+      </ul>
+      <div class="nav-usuario-area">
+  <span id="nav-usuario"></span>
+</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="secao-titulo">Registrar ocorrência</h1>
+    <p style="color:var(--texto-suave); margin-bottom:2rem;">
+      Escolha o tipo de ocorrência que deseja registrar.
+    </p>
+
+    <!-- Tabs -->
+    <div class="tabs-ocorrencia">
+      <button class="btn btn-laranja" id="tab-animal" onclick="mostrarTab('animal')">🐾 Cadastrar animal</button>
+      <button class="btn btn-tab-inativo" id="tab-denuncia" onclick="mostrarTab('denuncia')">📋 Abandono</button>
+      <button class="btn btn-tab-inativo" id="tab-maustratos" onclick="mostrarTab('maustratos')">⚠️ Maus tratos</button>
+    </div>
+
+    <div id="alerta-area"></div>
+
+    <!-- Formulário: Cadastrar animal -->
+    <div id="form-animal-section">
+      <div class="form-card">
+        <div class="form-titulo">Cadastrar animal para adoção</div>
+        <div class="form-subtitulo">Preencha os dados do animal encontrado.</div>
+        <form id="form-animal">
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label>Nome do animal <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="nome" required placeholder="Ex: Rex, Mia..." />
+            </div>
+            <div class="form-grupo">
+              <label>Espécie <span class="form-obrigatorio">*</span></label>
+              <select id="especie" required>
+                <option value="">Selecione</option>
+                <option value="cachorro">Cachorro</option>
+                <option value="gato">Gato</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label>Idade estimada <span class="form-obrigatorio">*</span></label>
+              <select id="idade" required>
+                <option value="">Selecione</option>
+                <option value="filhote">Filhote</option>
+                <option value="jovem">Jovem</option>
+                <option value="adulto">Adulto</option>
+                <option value="idoso">Idoso</option>
+              </select>
+            </div>
+            <div class="form-grupo">
+              <label>Porte <span class="form-obrigatorio">*</span></label>
+              <select id="porte" required>
+                <option value="">Selecione</option>
+                <option value="pequeno">Pequeno</option>
+                <option value="medio">Médio</option>
+                <option value="grande">Grande</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label>Cidade <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="cidade" required value="Itajaí" readonly style="background:var(--cinza-medio);cursor:not-allowed;" />
+            </div>
+            <div class="form-grupo">
+              <label>Bairro <span class="form-obrigatorio">*</span></label>
+              <select id="bairro" required>
+                <option value="">Selecione o bairro</option>
+                <option value="Itaipava">Itaipava</option>
+                <option value="Murta">Murta</option>
+                <option value="Salseiros">Salseiros</option>
+                <option value="São João">São João</option>
+                <option value="São Judas">São Judas</option>
+                <option value="Espinheiros">Espinheiros</option>
+                <option value="Barra do Rio">Barra do Rio</option>
+                <option value="Fazenda">Fazenda</option>
+                <option value="Cidade Nova">Cidade Nova</option>
+                <option value="Dom Bosco">Dom Bosco</option>
+                <option value="Ressacada">Ressacada</option>
+                <option value="São Vicente">São Vicente</option>
+                <option value="Cordeiros">Cordeiros</option>
+                <option value="Centro">Centro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grupo">
+            <label>Descrição <span class="form-obrigatorio">*</span></label>
+             <textarea id="descricao" required placeholder="Descreva o animal, comportamento, condição de saúde..."></textarea>
+          </div>
+
+          <!-- Seletor de imagem: upload ou URL -->
+          <div class="form-grupo">
+            <label>Foto do animal (opcional)</label>
+            <div class="upload-opcoes">
+              <button type="button" class="btn-modo ativo" id="a-modo-arquivo-btn" onclick="alternarModo('a','arquivo')">📁 Enviar arquivo</button>
+              <button type="button" class="btn-modo" id="a-modo-url-btn" onclick="alternarModo('a','url')">🔗 URL da imagem</button>
+            </div>
+            <div id="a-secao-arquivo">
+              <input type="file" id="a-imagemArquivo" accept="image/*" onchange="handleUpload('a', this)" />
+              <div id="a-preview" class="upload-preview" style="display:none">
+                <img id="a-preview-img" alt="Pré-visualização" />
+                <small id="a-preview-status"></small>
+              </div>
+              <small class="form-dica">Imagem redimensionada automaticamente para 600×400 px.</small>
+            </div>
+            <div id="a-secao-url" style="display:none">
+              <input type="url" id="a-imagemUrl" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label>Seu nome <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="nomeDenunciante" required />
+            </div>
+            <div class="form-grupo">
+              <label>Celular <span class="form-obrigatorio">*</span></label>
+              <input type="tel" id="telefoneDenunciante" required placeholder="(47) 99999-9999"
+                pattern="(\(?\d{2}\)?\s?)?(9\d{4}[-\s]?\d{4})"
+                oninput="formatarCelular(this)"
+                title="Informe um celular válido com DDD. Ex: (47) 99999-9999" />
+              <small class="form-dica" id="dica-telefone"></small>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-laranja btn-bloco" style="margin-top:0.5rem">Cadastrar animal</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Formulário: Denúncia de abandono -->
+    <div id="form-denuncia-section" style="display:none;">
+      <div class="form-card">
+       <div class="form-titulo">Denúncia de abandono</div>
+        <div class="form-subtitulo">Informe onde viu o animal abandonado para que possamos agir.</div>
+        <form id="form-denuncia">
+          <div class="form-grupo">
+              <label>Bairro do local do abandono <span class="form-obrigatorio">*</span></label>
+              <select id="d-local" required>
+                <option value="">Selecione o bairro</option>
+                <option value="Itaipava">Itaipava</option>
+                <option value="Murta">Murta</option>
+                <option value="Salseiros">Salseiros</option>
+                <option value="São João">São João</option>
+                <option value="São Judas">São Judas</option>
+                <option value="Espinheiros">Espinheiros</option>
+                <option value="Barra do Rio">Barra do Rio</option>
+                <option value="Fazenda">Fazenda</option>
+                <option value="Cidade Nova">Cidade Nova</option>
+                <option value="Dom Bosco">Dom Bosco</option>
+                <option value="Ressacada">Ressacada</option>
+                <option value="São Vicente">São Vicente</option>
+                <option value="Cordeiros">Cordeiros</option>
+                <option value="Centro">Centro</option>
+              </select>
+            </div>
+          <div class="form-grupo">
+            <label>Descrição <span class="form-obrigatorio">*</span></label>
+            <textarea id="d-descricao" required placeholder="Descreva o local do abandono, ponto de referência, rua, quantos animais, condição deles..."></textarea>
+          </div>
+          
+          <!-- Seletor de imagem -->
+          <div class="form-grupo">
+            <label>Foto (opcional)</label>
+            <div class="upload-opcoes">
+              <button type="button" class="btn-modo ativo" id="d-modo-arquivo-btn" onclick="alternarModo('d','arquivo')">📁 Enviar arquivo</button>
+              <button type="button" class="btn-modo" id="d-modo-url-btn" onclick="alternarModo('d','url')">🔗 URL da imagem</button>
+            </div>
+            <div id="d-secao-arquivo">
+              <input type="file" id="d-imagemArquivo" accept="image/*" onchange="handleUpload('d', this)" />
+              <div id="d-preview" class="upload-preview" style="display:none">
+                <img id="d-preview-img" alt="Pré-visualização" />
+                <small id="d-preview-status"></small>
+              </div>
+              <small class="form-dica">Imagem redimensionada automaticamente para 600×400 px.</small>
+            </div>
+            <div id="d-secao-url" style="display:none">
+              <input type="url" id="d-imagemUrl" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label>Seu nome <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="d-nome" required />
+            </div>
+            <div class="form-grupo">
+              <label>Contato <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="d-contato" required placeholder="E-mail ou telefone" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-laranja btn-bloco" style="margin-top:0.5rem">Enviar denúncia</button>
+          </form>
+      </div>
+    </div>
+
+    <!-- Formulário: Maus Tratos -->
+    <div id="form-maustratos-section" style="display:none;">
+      <div class="form-card">
+        <div class="form-titulo">Denúncia de maus tratos</div>
+        <div class="form-subtitulo">Informe a situação de maus tratos observada. Campos com * são obrigatórios.</div>
+        <form id="form-maustratos">
+
+          <div class="form-grupo">
+            <label>Tipo(s) de maus tratos (opcional — selecione os que se aplicam)</label>
+            <div class="checkboxes-grupo">
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="confinamento_inadequado" /> Confinamento inadequado</label>
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="manutencao_cativeiro" /> Manutenção em cativeiro</label>
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="restricao_movimento" /> Restrição severa de movimento</label>
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="privacao_bem_estar" /> Privação de bem-estar animal</label>
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="falta_alimentacao" /> Falta de alimentação ou água</label>
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="maus_tratos_fisicos" /> Maus tratos físicos</label>
+              <label class="checkbox-item"><input type="checkbox" name="tipoMausTrato" value="abandono_cronico" /> Abandono crônico</label>
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <label>Localização exata do ocorrido <span class="form-obrigatorio">*</span></label>
+            <input type="text" id="m-localizacao" required placeholder="Rua, número, bairro — quanto mais detalhado, melhor" />
+          </div>
+
+          <div class="form-grupo">
+            <label>Descrição da situação <span class="form-obrigatorio">*</span></label>
+            <textarea id="m-descricao" required placeholder="Descreva o que observou: quantos animais, condições, situação do agressor se possível..."></textarea>
+          </div>
+
+          <!-- Seletor de imagem -->
+          <div class="form-grupo">
+            <label>Foto como evidência (opcional)</label>
+            <div class="upload-opcoes">
+              <button type="button" class="btn-modo ativo" id="m-modo-arquivo-btn" onclick="alternarModo('m','arquivo')">📁 Enviar arquivo</button>
+              <button type="button" class="btn-modo" id="m-modo-url-btn" onclick="alternarModo('m','url')">🔗 URL da imagem</button>
+            </div>
+            <div id="m-secao-arquivo">
+              <input type="file" id="m-imagemArquivo" accept="image/*" onchange="handleUpload('m', this)" />
+              <div id="m-preview" class="upload-preview" style="display:none">
+                <img id="m-preview-img" alt="Pré-visualização" />
+                <small id="m-preview-status"></small>
+              </div>
+              <small class="form-dica">Imagem redimensionada automaticamente para 600×400 px.</small>
+            </div>
+            <div id="m-secao-url" style="display:none">
+              <input type="url" id="m-imagemUrl" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-linha">
+            <div class="form-grupo">
+              <label>Seu nome <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="m-nome" required />
+            </div>
+            <div class="form-grupo">
+              <label>Contato <span class="form-obrigatorio">*</span></label>
+              <input type="text" id="m-contato" required placeholder="E-mail ou telefone" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-perigo btn-bloco" style="margin-top:0.5rem">Registrar denúncia de maus tratos</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Feito com carinho por <strong>AdotaJá</strong> — Itajaí, SC</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/denunciar.js"></script>
+  <script src="js/tutorial.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* ── Botão de ajuda fixo ─────────────────────────────────── */
+.btn-ajuda {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9997;
+  background-color: var(--laranja);
+  color: white;
+  border: none;
+  border-radius: 99px;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color 0.2s, transform 0.2s;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.btn-ajuda:hover {
+  background-color: var(--laranja-escuro, #c4622a);
+  transform: translateY(-2px);
+}
+
+/* ── Spotlight (destaque da área) ───────────────────────── */
+.tut-spotlight {
+  position: fixed;
+  z-index: 9999;
+  border-radius: 10px;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.72),
+    0 0 0 3px var(--laranja, #e07b39),
+    0 0 20px rgba(224, 123, 57, 0.5);
+}
+
+/* ── Tooltip do tutorial ─────────────────────────────────── */
+.tut-tooltip {
+  position: fixed;
+  z-index: 10000;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  max-width: 300px;
+  min-width: 240px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.tut-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: -2px -2px 4px rgba(0,0,0,0.06);
+}
+
+.tut-tooltip.seta-baixo::before {
+  top: auto;
+  bottom: -8px;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.06);
+}
+
+.tut-titulo {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--laranja, #e07b39);
+  margin-bottom: 0.5rem;
+}
+
+.tut-desc {
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+}
+
+.tut-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tut-contador {
+  font-size: 0.78rem;
+  color: #999;
+  margin-right: auto;
+}
+
+.tut-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.tut-btn:active {
+  transform: scale(0.97);
+}
+
+.tut-btn-pular {
+  background: transparent;
+  color: #aaa;
+}
+
+.tut-btn-pular:hover {
+  color: #666;
+}
+
+.tut-btn-voltar {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.tut-btn-voltar:hover {
+  background: #e0e0e0;
+}
+
+.tut-btn-proximo {
+  background: var(--laranja, #e07b39);
+  color: white;
+}
+
+.tut-btn-proximo:hover {
+  background: var(--laranja-escuro, #c4622a);
+}
+
+/* ── Animação de entrada ─────────────────────────────────── */
+@keyframes tut-fade-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.tut-tooltip {
+  animation: tut-fade-in 0.2s ease;
+}
